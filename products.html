@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — Charng Yuh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.mat-bar { background:var(--bg-2); border:1px solid var(--line); padding:16px 22px; margin-bottom:44px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.mat-lbl { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-right:10px; flex-shrink:0; }
+.products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1px; background:var(--line); }
+.prod-card { background:var(--bg-card); overflow:hidden; transition:transform 0.25s; }
+.prod-card:hover { transform:translateY(-3px); z-index:2; }
+.prod-card:hover .prod-img { filter:grayscale(0%) brightness(0.9); }
+.prod-img { width:100%; height:220px; object-fit:cover; display:block; filter:grayscale(15%) brightness(0.75); transition:filter 0.35s; }
+.prod-body { padding:22px 22px 26px; border-top:1px solid var(--line); }
+.prod-bar { width:24px; height:2px; background:linear-gradient(90deg,var(--blue),var(--cyan)); margin-bottom:10px; }
+.prod-name { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--white); margin-bottom:7px; }
+.prod-desc { font-size:12px; font-weight:300; color:var(--silver); line-height:1.65; margin-bottom:14px; }
+.spec-head { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--cyan); margin-bottom:8px; padding-top:12px; border-top:1px solid var(--line); }
+.spec-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:12px; }
+.spec-row:last-child { border-bottom:none; }
+.spec-k { color:var(--muted); }
+.spec-v { color:var(--silver-lt); font-weight:500; text-align:right; max-width:55%; }
+.custom-cta { background:var(--bg-2); border:1px solid var(--line); border-top:2px solid var(--cyan); padding:40px 44px; margin-top:60px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+@media(max-width:768px){ .products-grid{grid-template-columns:1fr} .custom-cta{flex-direction:column} }
+</style></head><body>
+<nav>
+  <a class="nav-logo" href="index.html"><span>Charng</span> Yuh</a>
+  <ul class="nav-links">
+    <li><a href="index.html"  data-i18n="nav_home">Home</a></li>
+    <li><a href="about.html"  data-i18n="nav_about">About Us</a></li>
+    <li><a href="products.html" class="active" data-i18n="nav_products">Products</a></li>
+    <li><a href="quality.html"  data-i18n="nav_quality">Quality</a></li>
+    <li><a href="special-service.html"  data-i18n="nav_service">Special Service</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="nav_contact">Contact Us</a></li>
+  </ul>
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn" onclick="toggleLang()"><span class="lang-flag" id="currentFlag">🇺🇸</span><span class="lang-label" id="currentLang">EN</span><span class="lang-arrow">▼</span></button>
+    <div class="lang-dropdown">
+      <div class="lang-option" onclick="setLang('en')">🇺🇸 &nbsp;English</div><div class="lang-option" onclick="setLang('zh')">🇹🇼 &nbsp;繁體中文</div><div class="lang-option" onclick="setLang('ja')">🇯🇵 &nbsp;日本語</div><div class="lang-option" onclick="setLang('es')">🇪🇸 &nbsp;Español</div><div class="lang-option" onclick="setLang('ar')">🇸🇦 &nbsp;العربية</div><div class="lang-option" onclick="setLang('de')">🇩🇪 &nbsp;Deutsch</div><div class="lang-option" onclick="setLang('ko')">🇰🇷 &nbsp;한국어</div><div class="lang-option" onclick="setLang('pt')">🇧🇷 &nbsp;Português</div><div class="lang-option" onclick="setLang('zhs')">🇨🇳 &nbsp;简体中文</div>
+    </div>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-accent-line"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="page-label" data-i18n="prod_page_label">What We Make</div>
+    <h1 class="page-title" data-i18n="prod_page_title">Products</h1>
+    <p class="page-desc" data-i18n="prod_page_desc">We realize your need for competitive products at competitive prices.</p>
+  </div>
+</div>
+<div class="content-wrap">
+  <div class="mat-bar">
+    <span class="mat-lbl" data-i18n="mat_title">Materials</span>
+    <span class="spec-tag">C1008</span><span class="spec-tag">C1022</span><span class="spec-tag">10B21</span><span class="spec-tag">10B33</span><span class="spec-tag">C1035</span><span class="spec-tag">SCM435</span><span class="spec-tag">410 S.S.</span><span class="spec-tag">302 S.S.</span><span class="spec-tag">304 S.S.</span>
+  </div>
+  <div class="products-grid">
+    <div class="prod-card" id="tapping"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_c701338b09b64e4abae74872841fee86~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_c701338b09b64e4abae74872841fee86~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p1_name">Tapping Screws</div><div class="prod-desc" data-i18n="p1_desc">Type A, AB, B, C, D, F, U & all types of non-standard tapping screws.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_size">Size Range</span><span class="spec-v" data-i18n="sv_p1_size">#4 (M3) ~ 3/8"</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_head">Head Types</span><span class="spec-v" data-i18n="sv_p1_head">Pan, Flat, Oval, Hex, Truss</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_drive">Drive</span><span class="spec-v" data-i18n="sv_p1_drive">Phillips, Slotted, Combo, Square</span></div></div></div>
+    <div class="prod-card" id="concrete"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_f470a219e422413e8780610c71712712~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_f470a219e422413e8780610c71712712~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p2_name">Concrete Screws</div><div class="prod-desc" data-i18n="p2_desc">Heavy-duty anchoring into concrete, brick, and masonry.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_diam">Diameter</span><span class="spec-v" data-i18n="sv_p2_size">3/16" · 1/4" · 3/8"</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_coat">Coating</span><span class="spec-v" data-i18n="sv_p2_coat">Blue / Grey / Geomet</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_head_sm">Head</span><span class="spec-v" data-i18n="sv_p2_head">Hex / Flat Phillips</span></div></div></div>
+    <div class="prod-card" id="selfdrilling"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_7519b784dffb4e3db713f7f402f1d624~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_7519b784dffb4e3db713f7f402f1d624~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p3_name">Self-Drilling Screws</div><div class="prod-desc" data-i18n="p3_desc">Drill and fasten in one step. Metal-to-metal and metal-to-wood applications.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_size">Size Range</span><span class="spec-v" data-i18n="sv_p3_size">#6 ~ #14 (M6.3)</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_point">Point</span><span class="spec-v" data-i18n="sv_p3_point">Bi-Metal / CRW / HDP</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_surf">Surface</span><span class="spec-v" data-i18n="sv_p3_surf">Zinc / Epoxy / Geomet</span></div></div></div>
+    <div class="prod-card" id="painted"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_7abb48cdbe4d43749adbe480e7177797~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_7abb48cdbe4d43749adbe480e7177797~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p4_name">Painted Head Screws</div><div class="prod-desc" data-i18n="p4_desc">Color-matched painted heads for architectural applications. Custom RAL colors.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_size">Size Range</span><span class="spec-v" data-i18n="sv_p3_size">#6 ~ #14 (M6.3)</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_finish">Finish</span><span class="spec-v" data-i18n="sv_p4_finish">Powder Coat / Liquid Paint</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_colors">Colors</span><span class="spec-v" data-i18n="sv_p4_color">Any RAL — custom matched</span></div></div></div>
+    <div class="prod-card" id="deck"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_5928c6b656df4e0a82039d37a2ba62c2~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_5928c6b656df4e0a82039d37a2ba62c2~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p5_name">Particle Board &amp; Deck Screws</div><div class="prod-desc" data-i18n="p5_desc">Designed for wood composites, chipboard, and outdoor decking.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_size">Size Range</span><span class="spec-v" data-i18n="sv_p5_size">#6 ~ #10</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_thread">Thread</span><span class="spec-v" data-i18n="sv_p5_thread">Coarse / Fine / Ribs</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_surf">Surface</span><span class="spec-v" data-i18n="sv_p5_surf">Yellow Zinc / Green / Brown</span></div></div></div>
+    <div class="prod-card" id="window"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_50e349cdfa7b466a949432ae0cd5bbec~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_50e349cdfa7b466a949432ae0cd5bbec~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p6_name">Window Frame Screws</div><div class="prod-desc" data-i18n="p6_desc">Precision screws for aluminum and PVC window frames.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_size_sm">Size</span><span class="spec-v" data-i18n="sv_p6_size">M7.5</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_mat">Material</span><span class="spec-v" data-i18n="sv_p6_mat">Stainless Steel 304</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_thread">Thread</span><span class="spec-v" data-i18n="sv_p6_thread">Fine / Low Profile Head</span></div></div></div>
+    <div class="prod-card" id="long"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_67898ef253714617a53578b3d4e73fe9~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_67898ef253714617a53578b3d4e73fe9~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p7_name">Long Size Screws</div><div class="prod-desc" data-i18n="p7_desc">Extra-length screws up to 200mm. For structural timber and deep anchoring.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_size">Size Range</span><span class="spec-v" data-i18n="sv_p7_size">#6 ~ #10 (M4.8)</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_maxlen">Max Length</span><span class="spec-v" data-i18n="sv_p7_len">200mm / 8"</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_mat">Material</span><span class="spec-v" data-i18n="sv_p7_mat">SCM435 / C1035 / SS</span></div></div></div>
+    <div class="prod-card" id="roofing"><img class="prod-img" src="https://static.wixstatic.com/media/d42b40_4b86c133408b404c9e97753d2d460195~mv2.jpg/v1/fill/w_700,h_500,al_c,q_85,enc_avif,quality_auto/d42b40_4b86c133408b404c9e97753d2d460195~mv2.jpg" alt=""><div class="prod-body"><div class="prod-bar"></div><div class="prod-name" data-i18n="p8_name">Roofing &amp; Piercing Screws</div><div class="prod-desc" data-i18n="p8_desc">UV and weather resistant with EPDM washer sealing.</div><div class="spec-head">Specifications</div><div class="spec-row"><span class="spec-k" data-i18n="sl_size">Size Range</span><span class="spec-v" data-i18n="sv_p8_size">#6 ~ #14 (M6.3)</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_washer">Washer</span><span class="spec-v" data-i18n="sv_p8_wash">EPDM Bonded</span></div><div class="spec-row"><span class="spec-k" data-i18n="sl_colors">Colors</span><span class="spec-v" data-i18n="sv_p8_color">Matched to roofing sheets</span></div></div></div>
+  </div>
+  <div class="custom-cta">
+    <div><div class="section-label" data-i18n="custom_label">Can't find what you need?</div><h3 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--white);" data-i18n="custom_title">We Do Custom Orders</h3><p style="font-size:14px;color:var(--silver);margin-top:8px;" data-i18n="custom_desc">Non-standard sizes, special materials, custom coatings — just send us your drawings.</p></div>
+    <a href="contact.html" class="btn-primary" data-i18n="custom_btn">Request Custom Quote →</a>
+  </div>
+</div>
+<footer>
+  <div><div class="footer-logo"><span>Charng</span> Yuh (GAU) Co., Ltd.</div><div class="footer-info" style="margin-top:10px;">No. 7-1, Lane 2, Gangde Rd., Gangshan Dist., Kaohsiung City 82055, Taiwan<br>Tel: +886-7-628-3325 · charng.yuhind@msa.hinet.net</div></div>
+  <div class="footer-links" style="align-self:flex-end;"><a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About</a><a href="products.html" data-i18n="nav_products">Products</a><a href="quality.html" data-i18n="nav_quality">Quality</a><a href="special-service.html" data-i18n="nav_service">Special Service</a><a href="contact.html" data-i18n="nav_contact">Contact</a></div>
+  <div class="footer-info" style="align-self:flex-end;">© 2025 Charng Yuh (GAU) Co., Ltd.</div>
+</footer>
+<a class="wa-float" href="https://wa.me/996923240025" target="_blank">💬 WhatsApp Us</a>
+<script src="i18n.js"></script><script>applyLang(getLang());</script></body></html>

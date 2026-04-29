@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Charng Yuh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-layout { display:grid; grid-template-columns:1fr 1.4fr; gap:72px; }
+.info-block { display:flex; flex-direction:column; gap:0; }
+.info-item { padding:20px 0; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start; }
+.info-item:first-child { padding-top:0; }
+.info-icon { font-size:17px; flex-shrink:0; margin-top:2px; }
+.info-label { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--cyan); margin-bottom:5px; }
+.info-value { font-size:13px; color:var(--silver); line-height:1.65; }
+.info-value a { color:var(--silver); text-decoration:none; transition:color 0.2s; }
+.info-value a:hover { color:var(--white); }
+.wa-block { display:flex; align-items:center; gap:14px; border:1px solid rgba(37,211,102,0.3); background:rgba(37,211,102,0.04); padding:16px 18px; text-decoration:none; margin-top:20px; transition:background 0.2s; border-radius:3px; }
+.wa-block:hover { background:rgba(37,211,102,0.1); }
+.wa-block-label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#22c55e; margin-bottom:3px; }
+.wa-block-num { font-size:15px; font-weight:600; color:var(--white); }
+.form-wrap { display:flex; flex-direction:column; gap:14px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.field { display:flex; flex-direction:column; gap:6px; }
+.field label { font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+.field input, .field select, .field textarea {
+  background:var(--bg-2); border:1px solid var(--line);
+  color:var(--white); padding:11px 13px;
+  font-family:'Inter',sans-serif; font-size:13px; font-weight:300;
+  transition:border-color 0.2s; outline:none; border-radius:2px;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color:var(--cyan); background:var(--bg-3); }
+.field select option { background:var(--bg-2); }
+.field textarea { resize:vertical; min-height:110px; }
+.form-submit {
+  background:linear-gradient(135deg,var(--blue),var(--cyan-dk)); color:var(--white); padding:14px;
+  border:none; font-family:'Inter',sans-serif; font-size:13px; font-weight:600;
+  cursor:pointer; border-radius:3px; transition:opacity 0.2s;
+}
+.form-submit:hover { opacity:0.88; }
+#success-msg { display:none; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); padding:12px; font-size:13px; color:#22c55e; text-align:center; border-radius:2px; }
+@media(max-width:768px){ .contact-layout{grid-template-columns:1fr;gap:44px} .form-row{grid-template-columns:1fr} }
+</style></head><body>
+<nav>
+  <a class="nav-logo" href="index.html"><span>Charng</span> Yuh</a>
+  <ul class="nav-links">
+    <li><a href="index.html"  data-i18n="nav_home">Home</a></li>
+    <li><a href="about.html"  data-i18n="nav_about">About Us</a></li>
+    <li><a href="products.html"  data-i18n="nav_products">Products</a></li>
+    <li><a href="quality.html"  data-i18n="nav_quality">Quality</a></li>
+    <li><a href="special-service.html"  data-i18n="nav_service">Special Service</a></li>
+    <li><a href="contact.html" class="nav-cta active" data-i18n="nav_contact">Contact Us</a></li>
+  </ul>
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn" onclick="toggleLang()"><span class="lang-flag" id="currentFlag">🇺🇸</span><span class="lang-label" id="currentLang">EN</span><span class="lang-arrow">▼</span></button>
+    <div class="lang-dropdown">
+      <div class="lang-option" onclick="setLang('en')">🇺🇸 &nbsp;English</div><div class="lang-option" onclick="setLang('zh')">🇹🇼 &nbsp;繁體中文</div><div class="lang-option" onclick="setLang('ja')">🇯🇵 &nbsp;日本語</div><div class="lang-option" onclick="setLang('es')">🇪🇸 &nbsp;Español</div><div class="lang-option" onclick="setLang('ar')">🇸🇦 &nbsp;العربية</div><div class="lang-option" onclick="setLang('de')">🇩🇪 &nbsp;Deutsch</div><div class="lang-option" onclick="setLang('ko')">🇰🇷 &nbsp;한국어</div><div class="lang-option" onclick="setLang('pt')">🇧🇷 &nbsp;Português</div><div class="lang-option" onclick="setLang('zhs')">🇨🇳 &nbsp;简体中文</div>
+    </div>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-accent-line"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="page-label" data-i18n="con_page_label">Get In Touch</div>
+    <h1 class="page-title" data-i18n="con_page_title">Contact Us</h1>
+    <p class="page-desc" data-i18n="con_page_desc">Please leave your information. We will contact you as soon as possible. Free samples available upon request.</p>
+  </div>
+</div>
+<div class="content-wrap">
+  <div class="contact-layout">
+    <div class="info-block">
+      <div class="info-item"><span class="info-icon">🏭</span><div><div class="info-label" data-i18n="con_addr_label">Factory Address</div><div class="info-value">No. 7-1, Lane 2, Gangde Rd.,<br>Gangshan Dist., Kaohsiung City 82055,<br>Taiwan (R.O.C.)</div></div></div>
+      <div class="info-item"><span class="info-icon">📞</span><div><div class="info-label" data-i18n="con_tel_label">Telephone</div><div class="info-value"><a href="tel:+886762833325">+886-7-628-3325</a></div></div></div>
+      <div class="info-item"><span class="info-icon">📠</span><div><div class="info-label" data-i18n="con_fax_label">Fax</div><div class="info-value">+886-7-628-3607</div></div></div>
+      <div class="info-item"><span class="info-icon">✉️</span><div><div class="info-label" data-i18n="con_email_label">Email</div><div class="info-value"><a href="mailto:charng.yuhind@msa.hinet.net">charng.yuhind@msa.hinet.net</a></div></div></div>
+      <a class="wa-block" href="https://wa.me/996923240025" target="_blank">
+        <span style="font-size:26px;">💬</span>
+        <div><div class="wa-block-label" data-i18n="con_wa_label">WhatsApp — Click to Chat</div><div class="wa-block-num">+996 923 240 025</div></div>
+      </a>
+    </div>
+    <form class="form-wrap" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field"><label data-i18n="con_f_name">Name *</label><input type="text" required data-i18n-ph="con_f_name" placeholder="Your Name *"></div>
+        <div class="field"><label data-i18n="con_f_company">Company *</label><input type="text" required data-i18n-ph="con_f_company" placeholder="Company *"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label data-i18n="con_f_email">Email *</label><input type="email" required data-i18n-ph="con_f_email" placeholder="Email *"></div>
+        <div class="field"><label data-i18n="con_f_country">Country</label><input type="text" data-i18n-ph="con_f_country" placeholder="Country"></div>
+      </div>
+      <div class="field"><label>Product</label>
+        <select><option data-i18n="con_f_product">-- Select a product --</option><option>Tapping Screws</option><option>Concrete Screws</option><option>Self-Drilling Screws</option><option>Painted Head Screws</option><option>Particle Board & Deck Screws</option><option>Window Frame Screws</option><option>Long Size Screws</option><option>Roofing & Piercing Screws</option><option>Custom Packaging / OEM</option></select>
+      </div>
+      <div class="field"><label>Message</label><textarea data-i18n-ph="con_f_msg" placeholder="Please describe the size, quantity, material, and any special requirements."></textarea></div>
+      <button type="submit" class="form-submit" data-i18n="con_f_submit">Send Message — We Reply Within 24hrs</button>
+      <div id="success-msg" data-i18n="con_success">✓ Thank you! We'll be in touch within 24 hours.</div>
+    </form>
+  </div>
+</div>
+<footer>
+  <div><div class="footer-logo"><span>Charng</span> Yuh (GAU) Co., Ltd.</div><div class="footer-info" style="margin-top:10px;">No. 7-1, Lane 2, Gangde Rd., Gangshan Dist., Kaohsiung City 82055, Taiwan<br>Tel: +886-7-628-3325 · charng.yuhind@msa.hinet.net</div></div>
+  <div class="footer-links" style="align-self:flex-end;"><a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About</a><a href="products.html" data-i18n="nav_products">Products</a><a href="quality.html" data-i18n="nav_quality">Quality</a><a href="special-service.html" data-i18n="nav_service">Special Service</a><a href="contact.html" data-i18n="nav_contact">Contact</a></div>
+  <div class="footer-info" style="align-self:flex-end;">© 2025 Charng Yuh (GAU) Co., Ltd.</div>
+</footer>
+<a class="wa-float" href="https://wa.me/996923240025" target="_blank">💬 WhatsApp Us</a>
+<script src="i18n.js"></script><script>applyLang(getLang());</script>
+<script>function handleSubmit(e){e.preventDefault();document.getElementById('success-msg').style.display='block';e.target.reset();setTimeout(()=>document.getElementById('success-msg').style.display='none',6000);}</script>
+</body></html>

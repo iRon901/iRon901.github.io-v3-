@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Service — Charng Yuh</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.svc-block { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); }
+.svc-img { overflow:hidden; position:relative; }
+.svc-img img { width:100%; height:100%; min-height:380px; object-fit:cover; filter:grayscale(15%) brightness(0.65); transition:filter 0.4s; display:block; }
+.svc-img:hover img { filter:grayscale(0%) brightness(0.8); }
+.svc-content { padding:56px 60px; display:flex; flex-direction:column; justify-content:center; background:var(--bg-2); border-left:1px solid var(--line); }
+.svc-block.rev .svc-img { order:2; border-left:1px solid var(--line); }
+.svc-block.rev .svc-content { order:1; border-left:none; }
+.svc-tag { display:inline-block; background:rgba(34,211,238,0.08); border:1px solid rgba(34,211,238,0.25); padding:4px 12px; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--cyan); margin-bottom:18px; border-radius:2px; }
+.svc-title { font-family:'Syne',sans-serif; font-size:clamp(22px,2.8vw,34px); font-weight:700; color:var(--white); margin-bottom:14px; line-height:1.15; }
+.svc-desc { font-size:14px; font-weight:300; color:var(--silver); line-height:1.8; margin-bottom:22px; }
+.svc-list { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.svc-list li { display:flex; gap:10px; font-size:13px; color:var(--silver); font-weight:300; }
+.svc-list li::before { content:'→'; color:var(--cyan); flex-shrink:0; font-weight:600; }
+.oem-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); margin-top:56px; }
+.oem-item { background:var(--bg-card); padding:28px 26px; border-top:2px solid transparent; transition:border-color 0.2s; }
+.oem-item:hover { border-top-color:var(--blue); }
+.oem-icon { font-size:26px; margin-bottom:12px; }
+.oem-label { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--white); margin-bottom:8px; }
+.oem-sub { font-size:12px; font-weight:300; color:var(--silver); line-height:1.65; }
+@media(max-width:768px){ .svc-block,.svc-block.rev{grid-template-columns:1fr;} .svc-block.rev .svc-img,.svc-block.rev .svc-content{order:unset;border-left:none;} .svc-img img{min-height:220px;} .svc-content{padding:36px 20px;border-left:none;border-top:1px solid var(--line);} .oem-row{grid-template-columns:1fr;} }
+</style></head><body>
+<nav>
+  <a class="nav-logo" href="index.html"><span>Charng</span> Yuh</a>
+  <ul class="nav-links">
+    <li><a href="index.html"  data-i18n="nav_home">Home</a></li>
+    <li><a href="about.html"  data-i18n="nav_about">About Us</a></li>
+    <li><a href="products.html"  data-i18n="nav_products">Products</a></li>
+    <li><a href="quality.html"  data-i18n="nav_quality">Quality</a></li>
+    <li><a href="special-service.html" class="active" data-i18n="nav_service">Special Service</a></li>
+    <li><a href="contact.html" class="nav-cta" data-i18n="nav_contact">Contact Us</a></li>
+  </ul>
+  <div class="lang-switcher" id="langSwitcher">
+    <button class="lang-btn" onclick="toggleLang()"><span class="lang-flag" id="currentFlag">🇺🇸</span><span class="lang-label" id="currentLang">EN</span><span class="lang-arrow">▼</span></button>
+    <div class="lang-dropdown">
+      <div class="lang-option" onclick="setLang('en')">🇺🇸 &nbsp;English</div><div class="lang-option" onclick="setLang('zh')">🇹🇼 &nbsp;繁體中文</div><div class="lang-option" onclick="setLang('ja')">🇯🇵 &nbsp;日本語</div><div class="lang-option" onclick="setLang('es')">🇪🇸 &nbsp;Español</div><div class="lang-option" onclick="setLang('ar')">🇸🇦 &nbsp;العربية</div><div class="lang-option" onclick="setLang('de')">🇩🇪 &nbsp;Deutsch</div><div class="lang-option" onclick="setLang('ko')">🇰🇷 &nbsp;한국어</div><div class="lang-option" onclick="setLang('pt')">🇧🇷 &nbsp;Português</div><div class="lang-option" onclick="setLang('zhs')">🇨🇳 &nbsp;简体中文</div>
+    </div>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="page-header-grid"></div>
+  <div class="page-accent-line"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="page-label" data-i18n="svc_page_label">Beyond Standard</div>
+    <h1 class="page-title" data-i18n="svc_page_title">Special Service</h1>
+    <p class="page-desc" data-i18n="svc_page_desc">From private label packaging to custom OEM screws — we go beyond standard catalogue products.</p>
+  </div>
+</div>
+<div>
+  <div class="svc-block">
+    <div class="svc-img"><img src="https://static.wixstatic.com/media/d42b40_74cf3437f0d643cca5acd0cbc5a35c73~mv2.jpg" alt="Packaging"></div>
+    <div class="svc-content">
+      <span class="svc-tag" data-i18n="svc1_tag">Packaging</span>
+      <h2 class="svc-title" data-i18n="svc1_title">Poly Bag & Jar Packaging</h2>
+      <p class="svc-desc" data-i18n="svc1_desc">We offer full custom packaging services including poly bags, plastic jars, blister packs, and retail-ready packaging.</p>
+      <ul class="svc-list">
+        <li data-i18n="svc1_li1">Poly bag with custom printed label</li><li data-i18n="svc1_li2">Plastic jar packs (various sizes)</li><li data-i18n="svc1_li3">Blister card retail packaging</li><li data-i18n="svc1_li4">Private label with your logo & barcode</li><li data-i18n="svc1_li5">Mixed assortment packs available</li><li data-i18n="svc1_li6">Flexible minimum order quantities</li>
+      </ul>
+    </div>
+  </div>
+  <div class="svc-block rev">
+    <div class="svc-img"><img src="https://static.wixstatic.com/media/d42b40_4bef03606d1c403b8f8f827a3ffef4b3~mv2.jpg" alt="OEM"></div>
+    <div class="svc-content">
+      <span class="svc-tag" data-i18n="svc2_tag">OEM / ODM</span>
+      <h2 class="svc-title" data-i18n="svc2_title">Custom OEM Manufacturing</h2>
+      <p class="svc-desc" data-i18n="svc2_desc">Have a specific screw design, non-standard size, or special material requirement? Send us your drawings or samples.</p>
+      <ul class="svc-list">
+        <li data-i18n="svc2_li1">Non-standard sizes and thread forms</li><li data-i18n="svc2_li2">Special head styles and drive types</li><li data-i18n="svc2_li3">Custom coatings and surface treatments</li><li data-i18n="svc2_li4">Unusual materials and alloys</li><li data-i18n="svc2_li5">Engineering drawings accepted</li><li data-i18n="svc2_li6">Prototype samples before mass production</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="content-wrap">
+  <div class="oem-row">
+    <div class="oem-item"><div class="oem-icon">📦</div><div class="oem-label" data-i18n="oem1_label">Private Label</div><div class="oem-sub" data-i18n="oem1_sub">Your brand on every package. Full customization of label design, barcode, and product description.</div></div>
+    <div class="oem-item"><div class="oem-icon">⚙️</div><div class="oem-label" data-i18n="oem2_label">Custom Specs</div><div class="oem-sub" data-i18n="oem2_sub">Non-standard sizes, unusual thread forms, specialty coatings — we work from your technical drawings.</div></div>
+    <div class="oem-item"><div class="oem-icon">🚢</div><div class="oem-label" data-i18n="oem3_label">Global Shipping</div><div class="oem-sub" data-i18n="oem3_sub">We handle export documentation, packaging, and logistics to 40+ countries worldwide.</div></div>
+  </div>
+  <div style="text-align:center;padding-top:64px;">
+    <div class="section-label" data-i18n="svc_cta_label">Ready to start?</div>
+    <h2 class="section-title" style="max-width:480px;margin:0 auto 14px;" data-i18n="svc_cta_title">Let's Discuss Your Needs</h2>
+    <p style="font-size:15px;color:var(--silver);margin-bottom:32px;" data-i18n="svc_cta_desc">Tell us what you need and we'll respond within 24 hours.</p>
+    <a href="contact.html" class="btn-primary" data-i18n="svc_cta_btn">Contact Us Now →</a>
+  </div>
+</div>
+<footer>
+  <div><div class="footer-logo"><span>Charng</span> Yuh (GAU) Co., Ltd.</div><div class="footer-info" style="margin-top:10px;">No. 7-1, Lane 2, Gangde Rd., Gangshan Dist., Kaohsiung City 82055, Taiwan<br>Tel: +886-7-628-3325 · charng.yuhind@msa.hinet.net</div></div>
+  <div class="footer-links" style="align-self:flex-end;"><a href="index.html" data-i18n="nav_home">Home</a><a href="about.html" data-i18n="nav_about">About</a><a href="products.html" data-i18n="nav_products">Products</a><a href="quality.html" data-i18n="nav_quality">Quality</a><a href="special-service.html" data-i18n="nav_service">Special Service</a><a href="contact.html" data-i18n="nav_contact">Contact</a></div>
+  <div class="footer-info" style="align-self:flex-end;">© 2025 Charng Yuh (GAU) Co., Ltd.</div>
+</footer>
+<a class="wa-float" href="https://wa.me/996923240025" target="_blank">💬 WhatsApp Us</a>
+<script src="i18n.js"></script><script>applyLang(getLang());</script></body></html>
